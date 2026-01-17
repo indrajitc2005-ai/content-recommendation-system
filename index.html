@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Content Recommendation System - Personalized articles, videos, podcasts, and music tailored to your preferences">
+    <title>Smart Recommender | Personalized Content Discovery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h1>Smart<span>Recommender</span></h1>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalContent">55</span>
+                    <span class="stat-label">Content Items</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="matchCount">0</span>
+                    <span class="stat-label">Matches</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2 class="hero-title">Discover Content <span class="gradient-text">You'll Love</span></h2>
+            <p class="hero-subtitle">Our intelligent algorithm learns your preferences to deliver personalized recommendations</p>
+        </section>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Sidebar - Preferences -->
+            <aside class="sidebar">
+                <!-- Categories Selection -->
+                <div class="filter-section">
+                    <h3 class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        Select Your Interests
+                    </h3>
+                    <div class="category-grid" id="categoryGrid">
+                        <!-- Categories will be populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Content Type Filter -->
+                <div class="filter-section">
+                    <h3 class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        Content Type
+                    </h3>
+                    <div class="type-filters" id="typeFilters">
+                        <button class="type-btn active" data-type="all">
+                            <span class="type-icon">🎯</span>
+                            All
+                        </button>
+                        <button class="type-btn" data-type="article">
+                            <span class="type-icon">📄</span>
+                            Articles
+                        </button>
+                        <button class="type-btn" data-type="video">
+                            <span class="type-icon">🎬</span>
+                            Videos
+                        </button>
+                        <button class="type-btn" data-type="podcast">
+                            <span class="type-icon">🎙️</span>
+                            Podcasts
+                        </button>
+                        <button class="type-btn" data-type="music">
+                            <span class="type-icon">🎵</span>
+                            Music
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mood Selector -->
+                <div class="filter-section">
+                    <h3 class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                            <line x1="9" y1="9" x2="9.01" y2="9"/>
+                            <line x1="15" y1="9" x2="15.01" y2="9"/>
+                        </svg>
+                        Select Mood
+                    </h3>
+                    <div class="mood-selector" id="moodSelector">
+                        <button class="mood-btn active" data-mood="all">
+                            <span class="mood-emoji">✨</span>
+                            <span class="mood-label">Any Mood</span>
+                        </button>
+                        <button class="mood-btn" data-mood="informative">
+                            <span class="mood-emoji">🧠</span>
+                            <span class="mood-label">Informative</span>
+                        </button>
+                        <button class="mood-btn" data-mood="entertaining">
+                            <span class="mood-emoji">🎉</span>
+                            <span class="mood-label">Entertaining</span>
+                        </button>
+                        <button class="mood-btn" data-mood="relaxing">
+                            <span class="mood-emoji">😌</span>
+                            <span class="mood-label">Relaxing</span>
+                        </button>
+                        <button class="mood-btn" data-mood="motivational">
+                            <span class="mood-emoji">🚀</span>
+                            <span class="mood-label">Motivational</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- History Panel -->
+                <div class="filter-section history-section">
+                    <h3 class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12,6 12,12 16,14"/>
+                        </svg>
+                        Recent History
+                    </h3>
+                    <div class="history-list" id="historyList">
+                        <p class="empty-state">No items viewed yet</p>
+                    </div>
+                    <button class="clear-history-btn" id="clearHistory">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3,6 5,6 21,6"/>
+                            <path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2v2"/>
+                        </svg>
+                        Clear History
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <section class="content-area">
+                <!-- Top Recommendations -->
+                <div class="recommendations-header">
+                    <h3 class="recommendations-title">
+                        <span class="pulse-dot"></span>
+                        Recommended For You
+                    </h3>
+                    <div class="sort-options">
+                        <select id="sortSelect" class="sort-select">
+                            <option value="relevance">Sort by Relevance</option>
+                            <option value="rating">Sort by Rating</option>
+                            <option value="duration">Sort by Duration</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Recommendations Grid -->
+                <div class="recommendations-grid" id="recommendationsGrid">
+                    <!-- Content cards will be populated by JS -->
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state" id="loadingState">
+                    <div class="loader"></div>
+                    <p>Finding perfect content for you...</p>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-recommendations" id="emptyState">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <h4>Select your interests above</h4>
+                    <p>Choose categories you're interested in to get personalized recommendations</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Liked Content Section -->
+        <section class="liked-section" id="likedSection">
+            <h3 class="section-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                Your Favorites
+            </h3>
+            <div class="liked-grid" id="likedGrid">
+                <p class="empty-state">Like content to save it here ❤️</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Smart Recommender &copy; 2024 | Powered by Content-Based Filtering Algorithm</p>
+        </footer>
+    </div>
+
+    <!-- Content Detail Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="contentModal">
+            <button class="modal-close" id="modalClose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div class="modal-content">
+                <img class="modal-thumbnail" id="modalThumbnail" src="" alt="">
+                <div class="modal-body">
+                    <span class="modal-type" id="modalType"></span>
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <p class="modal-description" id="modalDescription"></p>
+                    <div class="modal-meta">
+                        <span class="modal-author" id="modalAuthor"></span>
+                        <span class="modal-duration" id="modalDuration"></span>
+                        <span class="modal-rating" id="modalRating"></span>
+                    </div>
+                    <div class="modal-tags" id="modalTags"></div>
+                    <div class="modal-actions">
+                        <button class="modal-like-btn" id="modalLikeBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                            <span>Like</span>
+                        </button>
+                        <button class="modal-dislike-btn" id="modalDislikeBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/>
+                            </svg>
+                            <span>Not Interested</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-message"></span>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
